@@ -18,7 +18,7 @@ export class IndexerService {
       if (buf.trim()) out.push({ section, content: `${title} › ${section}\n${buf.trim()}` });
       buf = '';
     };
-    for (const block of body.split(/\n{2,}/)) {
+    for (const block of body.replace(/\r\n?/g, '\n').split(/\n{2,}/)) {
       if (/^#{1,6}\s/.test(block)) {
         flush();
         const [head, ...rest] = block.split('\n');

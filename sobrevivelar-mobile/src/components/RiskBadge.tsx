@@ -1,18 +1,22 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, riskLabel } from '@/theme';
+import Feather from '@expo/vector-icons/Feather';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AccessibleText';
+import { colors, font, riskLabel } from '@/theme';
 
 export function RiskBadge({ risk }: { risk: string }) {
-  if (risk === 'low') return null;
   const danger = risk === 'high' || risk === 'emergency';
+  const low = risk === 'low';
+  const ink = danger ? colors.dangerText : low ? colors.graphite : colors.warnText;
+  const background = danger ? colors.dangerBg : low ? colors.neutral : colors.warnBg;
   return (
-    <View style={[s.b, { backgroundColor: danger ? colors.dangerBg : colors.warnBg }]}>
-      <Text style={[s.t, { color: danger ? colors.dangerText : colors.warnText }]}>{riskLabel[risk] ?? risk}</Text>
+    <View style={[s.b, { backgroundColor: background }]}>
+      <Feather aria-hidden name={low ? 'shield' : 'alert-triangle'} size={13} color={ink} />
+      <Text style={[s.t, { color: ink }]}>{riskLabel[risk] ?? risk}</Text>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  b: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, marginBottom: 6 },
-  t: { fontSize: 12, fontWeight: '700' },
+  b: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 18, paddingHorizontal: 9, paddingVertical: 4 },
+  t: { fontSize: 11, fontFamily: font.bold },
 });

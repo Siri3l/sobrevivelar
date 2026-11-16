@@ -1,0 +1,4 @@
+/sobrevivelar-api/.env
+/sobrevivelar-api/node_modules/
+/sobrevivelar-api/dist/
+/sobrevivelar-mobile/.env
