@@ -50,6 +50,12 @@
     "platforms": [
       "ios",
       "android"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1b9aeceb-3874-4b46-b8fe-1947b7d9aa3c"
+      }
+    },
+    "owner": "siri3ls-team"
   }
 }
