@@ -23,6 +23,12 @@ export class HomeController {
     };
   }
 
+  @Post('premium/prototype')
+  async activatePrototype(@Req() { userId }: SignedIn) {
+    await this.home.activatePrototype(userId);
+    return this.list({ userId });
+  }
+
   @Post('items')
   async add(@Req() { userId }: SignedIn, @Body() body: unknown) {
     await this.home.requireAccess(userId);

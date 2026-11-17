@@ -90,7 +90,8 @@ export class BillingService {
   private async customer(userId: string) {
     const [customer] = await this.db.query<{ customerId: string; active: boolean }>(`
       select customer_id as "customerId", status in ('active','trialing') and ends_at > now() as active
-      from premium_subscriptions where user_id=$1 order by active desc, ends_at desc limit 1`, [userId]);
+      from premium_subscriptions where user_id=$1 and status <> 'prototype'
+      order by active desc, ends_at desc limit 1`, [userId]);
     return customer;
   }
 }

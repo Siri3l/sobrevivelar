@@ -99,12 +99,24 @@ export class HomeService {
   constructor(private readonly db: DbService) {}
 
   async access(userId: string) {
-    const [subscription] = await this.db.query<{ endsAt: Date; cancelAtPeriodEnd: boolean }>(`
-      select ends_at as "endsAt", cancel_at_period_end as "cancelAtPeriodEnd"
-      from premium_subscriptions where user_id = $1 and status in ('active', 'trialing') and ends_at > now()
+    const [subscription] = await this.db.query<{ endsAt: Date; cancelAtPeriodEnd: boolean; prototype: boolean }>(`
+      select ends_at as "endsAt", cancel_at_period_end as "cancelAtPeriodEnd", status = 'prototype' as prototype
+      from premium_subscriptions where user_id = $1
+        and (status = 'prototype' or (status in ('active', 'trialing') and ends_at > now()))
       order by ends_at desc limit 1`, [uuid(userId)]);
-    const preview = process.env.PREMIUM_PREVIEW === 'true';
-    return { active: preview || !!subscription, preview, subscription: subscription ?? null };
+    const preview = process.env.PREMIUM_PREVIEW === 'true' || subscription?.prototype === true;
+    return {
+      active: preview || !!subscription, preview,
+      subscription: subscription && !subscription.prototype
+        ? { endsAt: subscription.endsAt, cancelAtPeriodEnd: subscription.cancelAtPeriodEnd } : null,
+    };
+  }
+
+  async activatePrototype(userId: string) {
+    await this.db.query(`
+      insert into premium_subscriptions (provider_id,user_id,customer_id,status,ends_at,event_time)
+      values ($1,$2,$1,'prototype',now(),0)
+      on conflict (provider_id) do nothing`, [`prototype:${uuid(userId)}`, userId]);
   }
 
   async requireAccess(userId: string) {

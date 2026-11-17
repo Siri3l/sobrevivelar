@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconStamp, PageHeading } from '@/components/Brand';
 import { HomeCalendar, MonthSelector } from '@/components/HomeCalendar';
 import { HomeEditor, labels, repeatLabels, type HomeDraft } from '@/components/HomeEditor';
+import { PrototypePremium } from '@/components/PrototypePremium';
 import { homeApi, type HomeData, type HomeInput, type HomeItem, type HomeKind } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { displayDate, localDate, money } from '@/lib/homeDates';
@@ -207,12 +208,13 @@ export function HouseWorkspace({ part }: { part?: HomeKind }) {
               <View style={s.panel}>
                 <Text style={s.panelTitle}>Organize sua casa com o Premium</Text>
                 <Text style={s.note}>Controle de compras e estoque, prazos de validade, calendário de limpeza e manutenção, gastos e lembretes.</Text>
+                <PrototypePremium onActivated={load} />
                 {data.billingAvailable ? (
                   <>
                     <Action title="Testar plano mensal" icon="credit-card" disabled={mutating} onPress={() => openCheckout('monthly')} />
                     <Action title="Testar plano anual" icon="credit-card" disabled={mutating} onPress={() => openCheckout('annual')} />
                   </>
-                ) : <Text style={s.note}>A assinatura ainda não está disponível neste ambiente.</Text>}
+                ) : null}
               </View>
             ) : null}
           </>

@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Text, TextInput } from '@/components/AccessibleText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PageHeading } from '@/components/Brand';
+import { PrototypePremium } from '@/components/PrototypePremium';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { colors, font, page } from '@/theme';
@@ -39,6 +40,7 @@ export default function Profile() {
     <SafeAreaView style={s.screen} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={s.content} automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <PageHeading title="Editar perfil" detail="Escolha como seu nome aparece no app." />
+        <PrototypePremium />
         <Text style={s.label}>E-mail da conta</Text>
         <Text style={s.email}>{session?.user.email}</Text>
         <Text style={s.label}>Nome de exibição</Text>

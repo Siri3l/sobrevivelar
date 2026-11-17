@@ -107,6 +107,7 @@ export interface HomeData {
 }
 export const homeApi = {
   list: () => req<HomeData>('/api/home'),
+  activatePrototype: () => req<HomeData>('/api/home/premium/prototype', { method: 'POST' }),
   save: (item: HomeInput, current?: HomeItem) => current
     ? req<HomeItem>(`/api/home/items/${current.id}`, { method: 'PUT', body: { ...item, revision: current.revision } })
     : req<HomeItem>('/api/home/items', { method: 'POST', body: item }),

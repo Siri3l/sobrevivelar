@@ -6,6 +6,7 @@ import { Text, TextInput } from '@/components/AccessibleText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { PrototypePremium } from '@/components/PrototypePremium';
 import { colors, font } from '@/theme';
 
 const links: { title: string; icon: React.ComponentProps<typeof Feather>['name']; href: Href }[] = [
@@ -86,6 +87,7 @@ export function ProfileMenu({ open, close }: { open: boolean; close: () => void 
             <ScrollView style={s.scroll} automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
               <Text style={s.name}>{typeof accountName === 'string' && accountName.trim() ? accountName : 'Minha conta'}</Text>
               <Text style={s.detail}>{session?.user.email}</Text>
+              {open && <PrototypePremium />}
               <View style={s.search}>
                 <Feather aria-hidden name="search" size={18} color={colors.primary} />
                 <TextInput accessibilityLabel="Buscar no menu" placeholder="Buscar no menu" placeholderTextColor={colors.muted}
