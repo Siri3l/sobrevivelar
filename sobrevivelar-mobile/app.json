@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "SobreviveLar",
+    "slug": "sobrevivelar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/app-icon.png",
+    "scheme": "sobrevivelar",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "br.ufc.sobrevivelar",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#161617",
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "monochromeImage": "./assets/brand/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "package": "br.ufc.sobrevivelar"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#161617",
+          "image": "./assets/brand/mark.png",
+          "imageWidth": 84
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Permitir que o SobreviveLar grave sua busca por voz?",
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1b9aeceb-3874-4b46-b8fe-1947b7d9aa3c"
+      }
+    },
+    "owner": "siri3ls-team"
+  }
+}
